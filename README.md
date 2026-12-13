@@ -9,11 +9,12 @@ Reproducible biostatistical analyses in R examining associations between energy-
 * **Analytic Sample ($n = 1,950$):** Adults aged $\ge 20$ years with complete biomarker and dietary records, plausible caloric intake ($500\text{–}6,000\text{ kcal/day}$), and `hs-CRP` $< 10\text{ mg/L}$ (excluding acute infection spikes).
 
 ## Part 1: Dietary Fiber Density & Systemic Inflammation (`analysis.R`)
-* **Model:** Multivariable ordinary least squares (OLS) regression of $\log(\text{hs-CRP})$ on dietary fiber density (`g/1,000 kcal`), adjusting for `TG/HDL` ratio, age, and biological sex.
-* **Finding:** Median `hs-CRP` trends downward across higher fiber density quartiles (from Q1 to Q4), with an inverse association on log-transformed `hs-CRP` after adjusting for metabolic lipid ratio, age, and sex.
+* **Model:** Multivariable ordinary least squares (OLS) regression of $\log(\text{hs-CRP})$ on dietary fiber density (`g/1,000 kcal`), adjusting for `TG/HDL` ratio, age, and biological sex ($n = 1,950$).
+* **Key Estimate:** Higher dietary fiber density is inversely associated with $\log(\text{hs-CRP})$ ($\beta = -0.0174$, 95% CI: $[-0.0255, -0.00933]$, $p = 2.46 \times 10^{-5}$), alongside positive associations for `TG/HDL` ratio ($\beta = 0.0322$, $p = 4.46 \times 10^{-8}$), age ($\beta = 0.00276$, $p = 0.0182$), and female sex ($\beta = 0.267$ vs. male, $p = 1.59 \times 10^{-10}$).
 
 ## Part 2: Effect Modification by TG/HDL Strata (`subgroup_analysis.R`)
 To test whether the fiber–inflammation relationship differs by metabolic lipid profile, a second model adds an interaction term (`fiber_density * metabolic_flag`, splitting `TG/HDL` at $\ge 3.0$ vs. $< 3.0$) and plots back-transformed marginal predictions (`exp(fit)`) with approximate 95% intervals at median age and reference sex.
+* **Interaction Estimate:** Using `Higher TG/HDL (>=3.0)` as the reference group ($\beta_{\text{fiber}} = -0.00673$, $p = 0.441$), the additional slope in `Lower TG/HDL (<3.0)` is $\beta_{\text{interaction}} = -0.0140$ (95% CI: $[-0.0333, 0.00534]$, $p = 0.156$).
 
 ![Predicted hs-CRP Across Dietary Fiber Density by TG/HDL Group](fiber_tg_hdl_interaction.png)
 
